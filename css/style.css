@@ -1,21 +1,24 @@
 /* ==========================================================================
    Vanta Motions — shared stylesheet
-   Brand palette: Black #000000 · Charcoal #1A1A1A · White #FFFFFF · Orange #FF8A00
+   Brand palette: Charcoal #0B0B0B · Off White #F8F8FB · Orange #FF8A00 · Amber #FFB364
+   (Light theme: --black = page background, --charcoal = surfaces, --white = main text)
    Fonts: Playfair Display (headings) · Montserrat (body, 500 for buttons/nav)
    ========================================================================== */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --black: #000000;
-  --charcoal: #1A1A1A;
-  --white: #FFFFFF;
+  --black: #F8F8FB;     /* page background (Off White) */
+  --charcoal: #FFFFFF;  /* cards and panels */
+  --white: #0B0B0B;     /* main text (Charcoal) */
   --orange: #FF8A00;
+  --amber: #FFB364;
+  --on-orange: #FFFFFF; /* text on orange buttons */
 
   /* Tints of the brand colours (transparency only, no new hues) */
-  --text-muted: rgba(255, 255, 255, 0.68);
-  --text-faint: rgba(255, 255, 255, 0.45);
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --text-muted: rgba(11, 11, 11, 0.7);
+  --text-faint: rgba(11, 11, 11, 0.5);
+  --line: rgba(11, 11, 11, 0.09);
+  --line-strong: rgba(11, 11, 11, 0.18);
   --orange-soft: rgba(255, 138, 0, 0.14);
   --orange-glow: rgba(255, 138, 0, 0.45);
 
@@ -157,7 +160,7 @@ p { margin: 0 0 1em; color: var(--text-muted); }
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* Primary: orange pill with arrow */
-.btn--primary { background: var(--orange); color: var(--black); }
+.btn--primary { background: linear-gradient(90deg, var(--orange), var(--amber)); color: var(--on-orange); box-shadow: 0 10px 26px rgba(255, 138, 0, 0.28); }
 .btn--primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 30px var(--orange-glow);
@@ -187,7 +190,8 @@ p { margin: 0 0 1em; color: var(--text-muted); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 
 /* ---------- 5. Logo ---------- */
-.logo { display: inline-flex; align-items: center; }
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo-mark { height: 30px; width: auto; }
 
 /* Image logo is hidden until images/logo.png actually loads (see onload in HTML) */
 .logo-img { display: none; height: 46px; width: auto; }
@@ -196,10 +200,10 @@ p { margin: 0 0 1em; color: var(--text-muted); }
 
 /* Text fallback: VANTA (white) MOTIONS (orange) */
 .logo-text {
-  font-family: var(--font-body);
+  font-family: var(--font-head);
   font-weight: 600;
   font-size: 1.02rem;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--white);
   white-space: nowrap;
@@ -211,13 +215,13 @@ p { margin: 0 0 1em; color: var(--text-muted); }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(248, 248, 251, 0.85);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s, background-color 0.3s;
 }
-.site-header.is-scrolled { border-bottom-color: var(--line); background: rgba(0, 0, 0, 0.94); }
+.site-header.is-scrolled { border-bottom-color: var(--line); background: rgba(248, 248, 251, 0.95); }
 
 .header-inner {
   display: flex;
@@ -313,7 +317,7 @@ p { margin: 0 0 1em; color: var(--text-muted); }
   position: absolute;
   width: 420px;
   aspect-ratio: 1 / 0.62;
-  background: linear-gradient(180deg, var(--charcoal) 0%, rgba(26, 26, 26, 0) 100%);
+  background: linear-gradient(180deg, var(--charcoal) 0%, rgba(255, 255, 255, 0) 100%);
   clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 30%, 50% 100%, 0 30%);
   opacity: 0.9;
 }
@@ -331,7 +335,7 @@ p { margin: 0 0 1em; color: var(--text-muted); }
   align-items: center;
   padding: 80px 0 100px;
   overflow: hidden;
-  background: radial-gradient(ellipse 70% 60% at 70% 30%, rgba(26, 26, 26, 0.9) 0%, var(--black) 70%);
+  background: radial-gradient(ellipse 70% 60% at 70% 30%, rgba(255, 255, 255, 0.9) 0%, var(--black) 70%);
 }
 
 .hero-grid {
@@ -358,8 +362,8 @@ p { margin: 0 0 1em; color: var(--text-muted); }
   aspect-ratio: 1 / 0.62;
   clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 30%, 50% 100%, 0 30%);
 }
-.hero-visual .v1 { top: 6%;  background: linear-gradient(180deg, var(--charcoal), rgba(26, 26, 26, 0.2)); }
-.hero-visual .v2 { top: 26%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.25)); transform: scale(0.82); }
+.hero-visual .v1 { top: 6%;  background: linear-gradient(180deg, #0B0B0B, rgba(11, 11, 11, 0.25)); }
+.hero-visual .v2 { top: 26%; background: linear-gradient(180deg, var(--amber), rgba(255, 179, 100, 0.25)); transform: scale(0.82); }
 .hero-visual .v3 { top: 46%; background: linear-gradient(180deg, var(--orange), rgba(255, 138, 0, 0.15)); transform: scale(0.64); }
 .hero-visual::after {
   content: "";
@@ -377,7 +381,7 @@ p { margin: 0 0 1em; color: var(--text-muted); }
   padding: clamp(90px, 13vw, 160px) 0 clamp(64px, 9vw, 110px);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse 60% 70% at 80% 0%, rgba(26, 26, 26, 0.95) 0%, var(--black) 70%);
+  background: radial-gradient(ellipse 60% 70% at 80% 0%, rgba(255, 255, 255, 0.95) 0%, var(--black) 70%);
 }
 .page-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
 .page-hero .lead { margin-bottom: 0; }
@@ -417,7 +421,7 @@ p { margin: 0 0 1em; color: var(--text-muted); }
 .card:hover {
   transform: translateY(-6px);
   border-color: rgba(255, 138, 0, 0.4);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 22px 50px rgba(11, 11, 11, 0.1);
 }
 .card:hover::after { opacity: 0.8; right: -20%; }
 
@@ -1046,7 +1050,7 @@ body::after {
   transition: opacity 0.3s, scale 0.35s var(--ease-out), background-color 0.3s, border-color 0.3s;
 }
 .cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--orange); }
-.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(255, 255, 255, 0.5); }
+.cursor-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(11, 11, 11, 0.5); }
 .has-cursor .cursor-dot,
 .has-cursor .cursor-ring { opacity: 1; }
 .has-cursor .cursor-ring.is-hover { scale: 1.7; background: var(--orange-soft); border-color: var(--orange); }
@@ -1112,7 +1116,7 @@ body::after {
   padding: 8px 16px 8px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(26, 26, 26, 0.6);
+  background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   font-size: 0.78rem;
@@ -1153,7 +1157,7 @@ body::after {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.75);
   border: 1px solid var(--line-strong);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -1253,7 +1257,7 @@ body::after {
 .marquee-list li.outline {
   font-style: italic;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  -webkit-text-stroke: 1px rgba(11, 11, 11, 0.55);
 }
 .marquee-list li.outline:hover { color: var(--orange); -webkit-text-stroke-color: var(--orange); }
 .marquee-list li.star { font-family: var(--font-body); font-size: clamp(1rem, 2vw, 1.5rem); color: var(--orange); }
@@ -1275,7 +1279,7 @@ body::after {
   z-index: -1;
   width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
   transform: skewX(-20deg);
   transition: left 0.75s var(--ease-out);
 }
@@ -1392,12 +1396,12 @@ body::after {
   text-align: center;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  -webkit-text-stroke: 1px rgba(11, 11, 11, 0.14);
   user-select: none;
   transition: -webkit-text-stroke-color 0.6s;
 }
 .footer-mark span { font-style: italic; -webkit-text-stroke-color: rgba(255, 138, 0, 0.45); }
-.footer-mark:hover { -webkit-text-stroke-color: rgba(255, 255, 255, 0.4); }
+.footer-mark:hover { -webkit-text-stroke-color: rgba(11, 11, 11, 0.4); }
 
 /* ---------- Responsive tweaks for the motion layer ---------- */
 @media (max-width: 900px) {
@@ -1428,3 +1432,32 @@ body::after {
   .js .label.reveal::before { transform: none; }
   .card:hover .card-num { transform: none; }
 }
+
+/* ---------- Blog posts and market cards ---------- */
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: start; }
+.post-body { max-width: 72ch; }
+.post-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 42px 0 14px; }
+.post-body h2:first-child { margin-top: 0; }
+.post-body ul { margin: 0 0 24px; padding-left: 20px; }
+.post-body li { margin-bottom: 8px; }
+.post-body .btn { margin-top: 12px; }
+.post-aside { position: sticky; top: 110px; background: var(--charcoal); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.post-aside .text-link { margin-top: 20px; }
+.card h3 a { color: inherit; text-decoration: none; }
+.market-card { display: block; color: inherit; text-decoration: none; }
+@media (max-width: 900px) {
+  .post-layout { grid-template-columns: 1fr; }
+  .post-aside { position: static; }
+}
+
+.post-body h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.post-intro { font-size: 1.08rem; color: var(--white); }
+.city-list { columns: 2; column-gap: 32px; }
+.faq { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--charcoal); padding: 18px 22px; margin-bottom: 12px; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--white); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: "+"; color: var(--orange); font-size: 1.3rem; line-height: 1; }
+.faq[open] summary::after { content: "\2212"; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq p { margin: 12px 0 0; }
+.post-searches { font-size: 0.9rem; color: var(--text-faint); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 30px; }
+@media (max-width: 600px) { .city-list { columns: 1; } }
