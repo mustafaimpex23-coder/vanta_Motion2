@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vanta Motions | Ideas. In Motion.</title>
-  <meta name="description" content="Vanta Motions is a modern creative studio specializing in high-impact marketing, design and digital solutions.">
+  <meta name="theme-color" content="#F8F8FB">
+  <link rel="icon" type="image/png" href="images/mark.png">
+  <title>Vanta Motions | Digital Marketing Agency for UK, USA, UAE, Canada, Pakistan &amp; Turkey</title>
+  <meta name="description" content="Vanta Motions is a digital marketing agency for Meta Ads, graphic design, video editing, web development, social media and SEO, serving the UK, USA, UAE, Canada, Pakistan and Turkey.">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="digital marketing agency, social media marketing agency, Meta ads agency, Facebook ads agency, Instagram marketing agency, SEO agency, SEO services, web design company, web development company, video editing services, graphic design agency, branding agency, social media management, digital marketing agency UK, digital marketing agency London, social media agency London, SEO services UK, digital marketing agency USA, digital marketing agency New York, social media agency New York, SEO services USA, digital marketing agency UAE, digital marketing agency Dubai, social media agency Dubai, SEO services UAE, digital marketing agency Canada, digital marketing agency Toronto, social media agency Toronto, SEO services Canada, digital marketing agency Pakistan, digital marketing agency Lahore, social media agency Lahore, SEO services Pakistan, digital marketing agency Turkey, digital marketing agency Istanbul, social media agency Istanbul, SEO services Turkey">
+  <link rel="canonical" href="https://vanta-motionl.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vanta Motions">
+  <meta property="og:title" content="Vanta Motions | Digital Marketing Agency for UK, USA, UAE, Canada, Pakistan &amp; Turkey">
+  <meta property="og:description" content="Vanta Motions is a digital marketing agency for Meta Ads, graphic design, video editing, web development, social media and SEO, serving the UK, USA, UAE, Canada, Pakistan and Turkey.">
+  <meta property="og:url" content="https://vanta-motionl.vercel.app/">
 
   <!-- Brand fonts: Playfair Display (headings), Montserrat (body 400 / nav & buttons 500) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +33,7 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Vanta Motions", "url": "https://vanta-motionl.vercel.app/", "slogan": "Ideas. In Motion.", "description": "Digital marketing agency offering Meta Ads, graphic design, video editing, web development, social media management and SEO.", "areaServed": [{"@type": "Country", "name": "United Kingdom"}, {"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "United Arab Emirates"}, {"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "Pakistan"}, {"@type": "Country", "name": "Turkey"}], "knowsAbout": ["Meta Ads", "Graphic Design", "Video Editing", "Web Development", "Social Media Marketing", "SEO"]}</script>
 </head>
 <body>
   <!-- Intro loader (first visit per session only; pure CSS animation) -->
@@ -40,7 +51,7 @@
     <div class="container header-inner">
       <!-- Logo: uses images/logo.png if it exists, otherwise the text logo shows -->
       <a href="index.html" class="logo" aria-label="Vanta Motions home">
-        <img class="logo-img" src="images/logo.png" alt="Vanta Motions" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+        <img class="logo-mark" src="images/mark.png" alt="" width="54" height="30">
         <span class="logo-text">Vanta <span>Motions</span></span>
       </a>
 
@@ -52,6 +63,7 @@
         <ul class="nav-list">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
         <a class="btn btn--primary btn--sm" href="contact.html">Get Started <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -248,6 +260,49 @@
       </div>
     </section>
 
+    <!-- ================= MARKETS WE SERVE ================= -->
+    <section class="section section--charcoal" id="markets">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="label">Markets we serve</span>
+          <h2>Six countries. <span class="accent">One studio.</span></h2>
+          <p>We help brands grow in the UK, USA, UAE, Canada, Pakistan and Turkey with campaigns, content and websites built for each market.</p>
+        </div>
+        <div class="card-grid">
+          <a class="card market-card reveal" href="digital-marketing-agency-uk.html">
+            <span class="card-num">01</span>
+            <h3>United Kingdom</h3>
+            <p>Digital marketing in the UK</p>
+          </a>
+          <a class="card market-card reveal" data-delay="1" href="digital-marketing-agency-usa.html">
+            <span class="card-num">02</span>
+            <h3>United States</h3>
+            <p>Digital marketing in the USA</p>
+          </a>
+          <a class="card market-card reveal" data-delay="2" href="digital-marketing-agency-dubai-uae.html">
+            <span class="card-num">03</span>
+            <h3>United Arab Emirates</h3>
+            <p>Digital marketing in the UAE</p>
+          </a>
+          <a class="card market-card reveal" href="digital-marketing-agency-canada.html">
+            <span class="card-num">04</span>
+            <h3>Canada</h3>
+            <p>Digital marketing in Canada</p>
+          </a>
+          <a class="card market-card reveal" data-delay="1" href="digital-marketing-agency-pakistan.html">
+            <span class="card-num">05</span>
+            <h3>Pakistan</h3>
+            <p>Digital marketing in Pakistan</p>
+          </a>
+          <a class="card market-card reveal" data-delay="2" href="digital-marketing-agency-turkey.html">
+            <span class="card-num">06</span>
+            <h3>Turkey</h3>
+            <p>Digital marketing in Turkey</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= 5. CTA STRIP ================= -->
     <section class="section">
       <div class="container">
@@ -272,7 +327,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" aria-label="Vanta Motions home">
-            <img class="logo-img" src="images/logo.png" alt="Vanta Motions" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+            <img class="logo-mark" src="images/mark.png" alt="" width="54" height="30">
             <span class="logo-text">Vanta <span>Motions</span></span>
           </a>
           <p>Ideas. In Motion. A modern creative studio for marketing, design and digital.</p>
@@ -283,6 +338,7 @@
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
